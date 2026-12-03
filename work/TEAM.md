@@ -1,9 +1,11 @@
 # Nhóm
 
-| | Họ tên | GitHub |
-|---|---|---|
-| Người 1 | | |
-| Người 2 | | |
+| | Họ tên | Mã học viên | Email | GitHub |
+|---|---|---|---|---|
+| Người 1 | Vũ Văn Chủ | 2A202603873 | 26ai.chuvv@vinuni.edu.vn | chur04 |
+| Người 2 | Chưa cung cấp | Chưa cung cấp | Chưa cung cấp | Chưa cung cấp |
+
+> Repo nộp được yêu cầu công khai. Trước khi push, cân nhắc xóa email và mã học viên nếu bài nộp không yêu cầu công khai hai thông tin này.
 
 ## Ai làm phần nào
 
