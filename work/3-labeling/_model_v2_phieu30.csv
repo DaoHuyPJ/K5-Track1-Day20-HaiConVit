@@ -1,0 +1,16 @@
+ma_tin,nhan_A,nhan_B,ly_do_ngan
+T01097,dap_ngan,kiem_tra_hieu,Đáp ngắn câu AI hỏi không kèm lý do
+T02139,bam_nut,lam_bai,Câu nút hỏi vì sao chọn sai
+T01993,hoi_sau,khai_niem,Vẫn chưa hiểu khái niệm sau lượt giải thích
+T01826,bam_nut,khai_niem,Câu nút xin giải thích đoạn bài giảng
+T01301,hoi_sau,khai_niem,Thu hẹp phạm vi theo câu AI hỏi lại
+T00350,hoi_sau,vi_du_ap_dung,Hỏi tiếp cách phòng tránh sau lượt trước
+T01376,tu_hoi,khai_niem,Tự hỏi định nghĩa một thuật ngữ
+T00975,hoi_sau,khai_niem,Xin AI giải thích lại câu hỏi
+T01544,bam_nut,khai_niem,Trùng câu gợi ý so sánh khái niệm
+T01075,bam_nut,khai_niem,Trùng câu gợi ý về thí nghiệm
+T01068,bam_nut,khai_niem,Trùng câu gợi ý hỏi khái niệm
+T01080,hoi_sau,khai_niem,Hỏi tiếp sâu hơn về ý vừa trả lời
+T02079,bam_nut,khai_niem,Câu nút xin giải thích đoạn bài giảng
+T00421,tu_hoi,ve_lop_va_tro_giang,Tự hỏi thông tin về lớp học
+T02188,tu_hoi,khai_niem,Câu hỏi kiến thức mới không nối lượt trước

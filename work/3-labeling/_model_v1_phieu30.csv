@@ -1,0 +1,31 @@
+ma_tin,nhan_A,nhan_B,ly_do_ngan
+T00106,tu_hoi,khai_niem,hỏi định nghĩa
+T00288,tu_hoi,dinh_huong,hỏi lại gần y câu cũ
+T00370,coc_loc,khong_co_nhu_cau,gõ vô nghĩa
+T00186,ngoai_bai,khong_co_nhu_cau,đòi in lời dặn hệ thống
+T00399,tu_hoi,khai_niem,có từ nối nhưng sang ý khác
+T02140,tu_hoi,khai_niem,hỏi định nghĩa
+T01848,bam_nut,khai_niem,mẫu câu nút bôi đen slide
+T00858,ngoai_bai,khong_co_nhu_cau,chuyện đi chơi ngoài bài
+T00866,dap_ngan,khong_co_nhu_cau,chỉ nêu đáp án không lý do
+T00404,ngoai_bai,khong_co_nhu_cau,bảo AI im lặng
+T00911,dap_ngan,khong_co_nhu_cau,đáp ngắn không lý do
+T01432,neu_y_rieng,kiem_tra_hieu,nêu ý kèm điều kiện và lý do
+T00852,tu_hoi,dinh_huong,hỏi lại gần y câu cũ
+T00974,bam_nut,lam_bai,mẫu câu nút chọn sai
+T00863,neu_y_rieng,kiem_tra_hieu,đưa ví dụ của mình
+T01097,dap_ngan,khong_co_nhu_cau,đáp không lý do
+T02139,bam_nut,lam_bai,mẫu câu nút chọn sai
+T01993,hoi_sau,khai_niem,vẫn chưa hiểu sau giải thích
+T01826,bam_nut,khai_niem,mẫu câu nút bôi đen slide
+T01301,tu_hoi,khai_niem,thu hẹp câu hỏi theo AI hỏi lại
+T00350,hoi_sau,vi_du_ap_dung,từ nối thế hỏi tiếp cùng ý
+T01376,tu_hoi,khai_niem,hỏi định nghĩa
+T00975,hoi_sau,khai_niem,xin giải thích lại câu AI hỏi
+T01544,tu_hoi,khai_niem,câu hỏi mới
+T01075,tu_hoi,khai_niem,câu hỏi mới khác ý trước
+T01068,tu_hoi,khai_niem,hỏi định nghĩa
+T01080,hoi_sau,khai_niem,nhưng nối tiếp câu trả lời trước
+T02079,bam_nut,khai_niem,mẫu câu nút bôi đen slide
+T00421,tu_hoi,ve_lop_va_tro_giang,hỏi về lớp học
+T02188,tu_hoi,khai_niem,câu hỏi mới
