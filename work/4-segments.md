@@ -64,8 +64,15 @@ Nhãn A gắn cho **mọi tin** của 4 người (174 tin) bằng model Claude O
 
 *(Huy đã soát hai dòng đầu bằng cách đọc lại tin gốc T01003–T01005, T01439–T01441, T00980, T01385/T01389/T01391, T02132: giữ kết luận của mục 1 và mục 4; thêm ý "trả lời còn rào đón" ở mục 2; xác nhận T00980 là AI trả lời sai ý; sửa T02132 từ "từ chối nhầm" thành "trả lời đúng nhưng gắn nhầm ngoài bài". ✋ Chủ đọc toàn bộ tin, dấu vết video và sổ của hai người dưới, rồi điền các ô ✋. Số liệu và nhãn đã có sẵn.)*
 
+**Gợi ý của Codex để Chủ tự đọc và chấm; chưa phải kết luận của Chủ:** lọc `data/05_tutor_chat.csv` theo `ma_hv`, đọc toàn bộ 51 tin của `HVFE6ABE` và 36 tin của `HV949369`, rồi đối chiếu `04`, `07`, `08`. Với 10 mã dưới đây, lọc `ma_tin` trong file 05 và tự xem câu hỏi, câu trả lời và ngữ cảnh trước khi nhận xét:
+
+- `HVFE6ABE`: T00832 (xin ví dụ cụ thể, AI giải thích khái niệm nhưng nói không có ví dụ khóa trước); T00833 (xin ví dụ giả định, AI nói thiếu căn cứ dù có lượt trước); T00904 (AI trả lời phần temperature/top-p nhưng không trả lời đầy đủ phần lệch bài báo); T01707 (AI trình bày precision/recall theo bài trắc nghiệm, cần xem có đáp trúng câu hỏi về confusion matrix không); T01877 (hỏi AI/ML/LLM nhưng phản hồi nói về sampling).
+- `HV949369`: T00660 (người học tự diễn đạt, AI chỉ ra các chỗ cần sửa); T00669 (AI giải thích temperature nhưng mở đầu nhắc quiz; xem người học được giải thích đủ chưa); T00683 (AI mở đầu nói ngoài bài nhưng cũng nói bài có nhắc, cần đối chiếu bài trước khi kết luận); T00695 (AI liệt kê các lỗi system prompt); T00698 (AI tóm tắt về ngữ cảnh, cần xem có khớp phần video được hỏi không).
+
+Các nhận xét trên là gợi ý rà soát, **không thay cho việc Chủ tự chấm 5 câu mỗi người**. Chỉ sau khi Chủ kiểm tra mới điền các ô ✋ và ghi người đọc. Không chép nội dung chat dài vào bài nộp.
+
 **Kết luận về độ sâu:**
-- 3/4 người sâu thật, với tỷ lệ tin sâu 20–34%. Mức này cao hơn nhiều so với cả mẫu 300 tin (13%) và nhóm học đều (1,3%).
+- Tạm có tín hiệu 3/4 người có tỷ lệ tin model gắn nhãn sâu 20–34%; hai chân dung Chủ phụ trách còn chờ đọc và chốt. Mức này cao hơn cả mẫu 300 tin (13%) và nhóm học đều (1,3%), nhưng các mẫu có phạm vi thời gian khác nhau.
 - 1/4 người (`HV2F457E`) **chỉ nhắn nhiều**: nhắn nhiều nhất nhưng sâu 6% và gần như không xem video.
 - Vậy "nhắn nhiều" không đồng nghĩa với "học sâu", đúng như đề cảnh báo. Nếu chọn pro chỉ theo số tin, người nhắn nhiều nhất lại là người nông nhất trong 4 người.
 
@@ -79,11 +86,11 @@ Nhãn A gắn cho **mọi tin** của 4 người (174 tin) bằng model Claude O
 | Cặp người × video xem hết | 50,1% | 50,7% | 9,6% |
 
 - **Điều pro làm mà nhóm khác gần như không làm** là **đáp lời bạn học AI và để bị hỏi vặn tiếp**. Trên toàn bộ người học: khi bạn học AI hỏi tiếp một lượt ("Mình hiểu ý bạn, nhưng…"), câu trả lời của người học dài trung vị **14 chữ**, so với **8 chữ** ở lượt đầu (48 và 157 tin reply). Nhưng chỉ 16 người từng đi tới lượt hỏi tiếp, và 15/48 lượt là của một người (`HV2CCF09`).
-- **Có dạy được cho nhóm khác không:** có thể, qua thiết kế. Nhóm học đều *có* mở trợ giảng nhưng chỉ bấm nút. Hiện Snoop tự trả lời câu hỏi ngược sau khoảng 33 giây, và 91,2% câu hỏi ngược (5.266/5.772) kết thúc như vậy. Người học không cần nghĩ, nên cũng không đi tới lượt hỏi vặn, là chỗ tạo ra ý của chính họ.
+- **Có dạy được cho nhóm khác không:** có thể thử qua thiết kế. Trong file 06, **5.266/5.772 = 91,2%** lượt Ducky/Naveen có dòng tiếp theo của cùng người là Snoop sau 25–60 giây. Đây là tín hiệu gần đúng của việc Snoop tự đáp, chưa kiểm từng lượt là câu hỏi hay ghép trực tiếp với câu trả lời của người học. Cần thử nghiệm để biết thay đổi này có tác dụng không.
 
 ## Insight (mỗi insight có ít nhất 2 mã tin từ 2 người khác nhau)
 
-1. **Độ sâu đến từ lượt bị bạn học AI hỏi vặn, không đến từ việc người học hỏi Snoop.**
+1. **Lượt bạn học AI hỏi tiếp có thể khuyến khích người học giải thích thêm.**
    - *Điều thấy:* các tin `neu_y_rieng` của pro thường nằm ở lượt 2–3 của một chuỗi hỏi đáp với bạn học AI, không ở lượt đầu.
      - `HV2CCF09`: T01003 ("vì mỗi việc… quan trọng khác nhau") → bị hỏi tiếp → T01004 (so sánh tra đơn với hoàn phí) → T01005 (thêm "mất tiền, mất khách").
      - `HVE3033F`: T00777 → bị hỏi "nói rõ chỗ ảo giác" → T00778 (tự đưa ví dụ "thời tiết lạnh"); T00784 → T00787 (ví dụ coding cần budget cao).
@@ -114,14 +121,14 @@ Chỉ cần thêm một sự kiện `understanding_assessed` (ma_hv, ngay_hoc, n
 
 **Câu hỏi:** Sản phẩm có đang giúp người học hiểu bài trước buổi lớp không, và tính năng AI có đáng đầu tư tiếp không?
 
-**Kết luận:** **Chưa đủ chứng cứ** để nói Preclass giúp người học *hiểu* bài. Nó giúp một nhóm nhỏ học trước đều đặn. Trong AI, phần đáng đầu tư tiếp là **bạn học AI hỏi ngược**, không phải thêm câu trả lời của Snoop.
+**Kết luận:** **Chưa đủ chứng cứ** để nói Preclass giúp người học *hiểu* bài. Log cho thấy một nhóm nhỏ hoạt động đều; tương tác với bạn học AI là hướng đáng thử nghiệm thêm, chưa chứng minh hiệu quả so với Snoop.
 
 | Con số chứng minh | Định nghĩa | Mẫu số |
 |---|---|---|
 | **10,4%** người hoạt động là "học chủ động" (61/588); 51,4% chỉ ghé qua (302/588) | Pro: ≥ 3 ngày có hoạt động và (≥ 5 tin tự viết cho AI hoặc ≥ 1 ý trong sổ). Ghé qua: ≤ 2 ngày | 588 người hoạt động 07/10–30/11, tài khoản đã lọc |
-| **13,0%** tin nhắn gửi trợ giảng là hỏi đào sâu hoặc nêu ý riêng (39/300); nhóm pro 23,9%, nhóm học đều 1,3% | Nhãn A `hoi_sau` + `neu_y_rieng`, model gắn theo prompt v1 (khớp nhãn chốt 26/30; 3 trong 4 lỗi là tin chép câu gợi ý; lỗi còn lại là một tin hoi_sau bị gắn tu_hoi, nên 13,0% có thể hơi thấp, nhưng hai người chỉ khớp nhau 18/30 nên ranh giới giữa các nhãn còn mơ hồ) | 300 tin chọn ngẫu nhiên (seed 30) trong 2.049 tin của tài khoản đã lọc |
-| **91,2%** câu hỏi ngược của bạn học AI không được người học trả lời (5.266/5.772). Khi người học có trả lời và bị hỏi tiếp, câu trả lời dài gấp 1,75 lần (14 so với 8 chữ) | Câu hỏi ngược có Snoop tự trả lời khoảng 33 giây sau (file 06), tức người học không đáp | 5.772 câu hỏi ngược của Ducky/Naveen hiện ra cho tài khoản đã lọc, 07/10–30/11 |
+| **13,0%** tin trong mẫu được gắn nhãn hỏi đào sâu hoặc nêu ý riêng (39/300); trong phần mẫu theo nhóm, pro 23,9%, học đều 1,3% | Nhãn A `hoi_sau` + `neu_y_rieng`, model gắn theo prompt v1; hai người khớp nhãn tay 18/30, nên ranh giới còn mơ hồ | 300 tin ngẫu nhiên toàn bộ thời gian (seed 30), bỏ 30 tin phiếu tay; tỷ lệ theo nhóm chỉ tính tin trong 07/10–30/11 |
+| **91,2%** lượt Ducky/Naveen có Snoop xuất hiện kế tiếp trong 25–60 giây (5.266/5.772). Câu trả lời của người học ở lượt hỏi tiếp dài trung vị 14 chữ, so với 8 chữ ở lượt đầu | Quy tắc trên file 06 xét dòng kế tiếp của cùng người; chưa xác minh từng lời là câu hỏi hay người học có đáp. Độ dài không chứng minh hiểu sâu | 5.772 lượt Ducky/Naveen trong kỳ 07/10–30/11; so độ dài dựa trên 48 tin hỏi tiếp và 157 tin lượt đầu, chỉ 16 người có lượt hỏi tiếp |
 
 **Một đề xuất cho đội sản phẩm:** A/B test bỏ việc Snoop tự trả lời câu hỏi ngược sau 33 giây, thay bằng nút "Gợi ý cho mình", và luôn có một lượt hỏi vặn. Đo % người đáp câu hỏi ngược và % tin `neu_y_rieng`; chỉ số canh chừng là tỷ lệ bỏ video.
 
-**Một điều tracking còn thiếu:** kết quả **đúng/sai của câu hỏi bật lên** và **huy hiệu mức hiểu** của Sổ hiểu bài. App đã có hai thứ này nhưng log không xuất ra. Thiếu chúng thì mọi con số trên chỉ là proxy của "hiểu bài" (xem hết video, có tương tác), nên chúng tôi chưa thể trả lời "Có".
+**Một điều tracking còn thiếu:** kết quả **đúng/sai của câu hỏi bật lên** và **huy hiệu mức hiểu** của Sổ hiểu bài. App có huy hiệu khi dùng thử; bộ log chưa xuất các trường này. Thiếu đánh giá phù hợp, các con số trên chỉ là proxy của "hiểu bài", nên chúng tôi chưa thể trả lời "Có".

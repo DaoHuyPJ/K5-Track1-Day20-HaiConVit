@@ -29,7 +29,7 @@
 
 ### Người 1 · Vũ Văn Chủ
 
-**Các bước đã thực hiện:** Chủ xác nhận đã xem video ít nhất 3 phút, trả lời câu hỏi bật lên giữa video (nếu có), hỏi và đọc câu trả lời của Snoop, trả lời một bạn học AI, và viết một ý trong Sổ hiểu bài rồi nhờ Snoop nhận xét. Bước bôi đen câu gợi ý để hỏi không áp dụng vì Chủ học bài dạng video, không phải slide.
+**Các bước đã thực hiện:** Chủ xác nhận đã xem video ít nhất 3 phút, trả lời câu hỏi bật lên giữa video (nếu có), hỏi và đọc câu trả lời của Snoop, trả lời một bạn học AI, và viết một ý trong Sổ hiểu bài rồi nhờ Snoop nhận xét. Ảnh cho thấy nội dung dạng slide được trình chiếu trong trình phát video; Chủ xác nhận mình học bài dạng video và không thực hiện bước bôi đen câu gợi ý.
 
 **Câu hỏi và câu trả lời của Snoop:** Chủ hỏi “instruction là gì”. Snoop giải thích instruction prompt là lời yêu cầu thực hiện một việc cụ thể, đưa ví dụ tóm tắt ba sản phẩm và phân biệt nó với conversation prompt và system prompt. Trong cùng ảnh, Chủ cũng hỏi về prompt hỗn hợp; Snoop cho biết bài giảng không đề cập khái niệm đó và nhắc lại ba loại prompt được học.
 
