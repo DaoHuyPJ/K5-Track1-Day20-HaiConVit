@@ -1,6 +1,6 @@
 # Độ khớp (Chặng 3)
 
-Nhãn model cho 30 tin phiếu tay (prompt v1) nằm ở `_model_v1_phieu30.csv`. **Hai người chỉ mở file này sau khi đã gắn tay xong và chốt nhãn.** Các bảng dưới do `python -I -X utf8 work/analysis/c3_agreement.py data` in ra; chạy lại sau khi điền `hand-labels.csv`.
+Nhãn model cho 30 tin phiếu tay: prompt v1 ở [_model_v1_phieu30.csv](_model_v1_phieu30.csv), prompt v2 (stt 16–30) ở [_model_v2_phieu30.csv](_model_v2_phieu30.csv). **Hai người chỉ xem nhãn model sau khi đã gắn tay xong và chốt nhãn.** Các bảng dưới do `python -I -X utf8 work/analysis/c3_agreement.py data` in ra.
 
 **Model:** Claude Opus 5.5 (`claude-opus-5-5`) trong Claude Code. **Phạm vi:** 300 tin ngẫu nhiên (seed 30) trong 2.049 tin của tài khoản đã lọc, cộng 30 tin phiếu tay.
 
@@ -90,51 +90,3 @@ Mọi lỗi của v1 đều là **gắn `tu_hoi` cho tin không phải tự hỏ
   - **H3** (người nhắn nhiều phần lớn là bấm nút) giờ kiểm được bằng nhãn. Ở Chặng 4, nhóm học đều có 76,5% tin là bấm nút hoặc chép. Trong 4 pro user, người nhắn nhiều nhất lại nông nhất (6% tin sâu).
   - **H1** (người tự viết thì xem hết nhiều hơn) vẫn chỉ là tương quan. Pro xem hết 50,1% số cặp, học đều 50,7%, nên tự viết không đi kèm xem kỹ hơn trên từng video.
 - **Thẻ "dùng trợ giảng AI":** **không tính** `bam_nut` (gồm cả tin chép) và **không tính** `coc_loc` là "dùng". Đếm theo luật trên toàn bộ người hoạt động: 157/588 = 26,7% có ít nhất 1 tin tự viết.
-
-## Phân bố nhãn trên mẫu 300 tin (prompt v1)
-
-| Nhãn A | Số tin | % | Nếu áp luật tin chép (`co_chep` = 1 → `bam_nut`) |
-|---|---|---|---|
-| coc_loc | 19 | 6,3% | 19 |
-| ngoai_bai | 30 | 10,0% | 30 |
-| bam_nut | 82 | 27,3% | **107 (35,7%)** |
-| dap_ngan | 30 | 10,0% | 30 |
-| tu_hoi | 100 | 33,3% | **75 (25,0%)** |
-| hoi_sau | 25 | 8,3% | 25 |
-| neu_y_rieng | 14 | 4,7% | 14 |
-
-| Nhãn B | Số tin | % |
-|---|---|---|
-| khai_niem | 134 | 44,7% |
-| khong_co_nhu_cau | 61 | 20,3% |
-| lam_bai | 32 | 10,7% |
-| kiem_tra_hieu | 23 | 7,7% |
-| vi_du_ap_dung | 16 | 5,3% |
-| dinh_huong | 14 | 4,7% |
-| khac | 9 | 3,0% |
-| ve_lop_va_tro_giang | 7 | 2,3% |
-| sua_ai | 4 | 1,3% |
-
-**Đọc kết quả:**
-- **Chỉ 13,0% tin** (39/300) đạt mức đào sâu hoặc kiến tạo (`hoi_sau` + `neu_y_rieng`). Hơn một phần ba là bấm nút hoặc chép (35,7% sau luật tin chép), và 16,3% là cộc lốc hoặc ngoài bài.
-- **Nhãn B:** gần một nửa nhu cầu là **hiểu khái niệm** (44,7%). 1/5 số tin không có nhu cầu học (đùa, thử phá, đáp cộc lại bạn học AI). Nhu cầu gần "hiểu bài" nhất là **tự kiểm tra cách hiểu** (`kiem_tra_hieu`), chỉ 7,7%.
-- **Ba giả thuyết ở Chặng 2:**
-  - **H3** (người nhắn nhiều phần lớn là bấm nút) giờ kiểm được bằng nhãn. Ở Chặng 4, nhóm học đều có 76,5% tin là bấm nút hoặc chép. Trong 4 pro user, người nhắn nhiều nhất lại nông nhất (6% tin sâu).
-  - **H1** (người tự viết thì xem hết nhiều hơn) vẫn chỉ là tương quan. Pro xem hết 50,1% số cặp, học đều 50,7%, nên tự viết không đi kèm xem kỹ hơn trên từng video.
-- **Thẻ "dùng trợ giảng AI":** **không tính** `bam_nut` (gồm cả tin chép) và **không tính** `coc_loc` là "dùng". Đếm theo luật trên toàn bộ người hoạt động: 157/588 = 26,7% có ít nhất 1 tin tự viết.
-
-## Đo lại bằng prompt v2 (stt 16–30)
-
-**Cách chạy:** một phiên Claude mới (subagent, Claude Opus 5.5) chỉ được đọc prompt v2 và 15 tin stt 16–30. Phiên này không thấy nhãn chốt, nhãn tay hay nhãn v1. Kết quả lưu ở `_model_v2_phieu30.csv`.
-
-**v2 khớp nhãn chốt kém hơn v1** (11/15 so với 15/15). Cả 4 tin lệch đều do chính hai luật vừa sửa:
-
-| stt · mã tin | Nhãn chốt | v1 | v2 | Vì sao |
-|---|---|---|---|---|
-| 24–26 · T01544, T01075, T01068 | tu_hoi | tu_hoi | bam_nut | v2 áp luật 10 nhờ cột `la_cau_goi_y`. Ba tin này là chép nguyên câu gợi ý trên slide. Nhãn chốt lệch vì người gắn không có ngữ cảnh này, không phải vì model sai. |
-| 20 · T01301 | tu_hoi | tu_hoi | hoi_sau | Luật 3 nới ra **quá tay**. Tin là tên một phần của bài, nói ra để đáp lại câu AI hỏi lại. v2 coi đó là nối mạch, còn nhãn chốt là `tu_hoi`. Người 2 cũng đã gắn `hoi_sau`. |
-
-**Kết luận:**
-- **Sửa luật 10 (thêm ngữ cảnh câu gợi ý) là đúng.** Đo theo luật 10 thì v2 đúng cả 3 tin chép. Nhưng nhãn chốt cần sửa theo cho nhất quán. Nếu nhóm sửa nhãn chốt stt 24–26 thành `bam_nut`, v2 khớp 14/15, còn v1 xuống 12/15.
-- **Sửa luật 3 thì chưa chắc.** Bản nới mới sửa được stt 5 ở nửa đầu nhưng làm sai stt 20 ở nửa sau. Chính hai người cũng lệch nhau ở ranh giới `tu_hoi`/`hoi_sau` (stt 2, 13, 20). Cần một định nghĩa có ví dụ cụ thể hơn, chứ không chỉ dựa vào từ nối.
-- Với 15 tin, chênh nhau 1–3 tin chưa đủ để nói bản prompt nào tốt hơn hẳn.

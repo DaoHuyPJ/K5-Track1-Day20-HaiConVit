@@ -1,6 +1,6 @@
 # Chặng 1 · Hiểu sản phẩm
 
-> Số liệu trong file này tính bằng [analysis/c1_rhythm.py](analysis/c1_rhythm.py) (chạy: `python -X utf8 work/analysis/c1_rhythm.py data`). Chưa lọc tài khoản test/UAT, việc đó làm ở Chặng 2.
+> Số liệu trong file này tính bằng [analysis/c1_rhythm.py](analysis/c1_rhythm.py) (chạy: `python -I -X utf8 work/analysis/c1_rhythm.py data`). Chưa lọc tài khoản test/UAT, việc đó làm ở Chặng 2.
 
 ## Bản đồ dấu vết (Bước 1)
 
@@ -85,4 +85,4 @@ Câu trả lời đó có giúp bạn hiểu không, vì sao: **Có.** Câu tr�
 
 **Quan sát thêm (Chủ, kỳ 17–30/11):** sau khi tạm loại `dev` và `labcoach-k3`, file `02_app_sessions.csv` có 203 người có ít nhất một sự kiện trong tuần 16–22/11 và 247 người trong tuần 23–29/11; **122 người xuất hiện ở cả hai tuần**. Riêng ngày 17/11 có 83 người và ngày 27/11 có 115 người có sự kiện file 02; trong khoảng 17–30/11, khung 09:00–09:59 có 75 người và 17:00–17:59 có 74 người có sự kiện. Số người theo từng giờ có thể trùng nhau, không cộng hai số.
 
-Trong `04_video_events.csv`, các sự kiện `video_opened` của nội dung **ngày học 9** xuất hiện ở cả 14 ngày từ 17–30/11; riêng 17/11 có 201 sự kiện mở, 18/11 có 84 sự kiện. Đây là số lần mở, không phải số người. Quan sát cho thấy hoạt động diễn ra rải rác và có người trở lại qua hai tuần, phù hợp để thử đo theo tuần; **chưa đủ kết luận** tần suất tự nhiên của từng người hay lịch lớp, vì data không chứa lịch lớp và mở video chưa chắc là đã xem. Có thể chạy `python work/khao-sat-nhip.py` để tính lại; xem thêm giới hạn lọc ở `2-metrics-dashboard.md`.
+Trong `04_video_events.csv`, các sự kiện `video_opened` của nội dung **ngày học 9** xuất hiện ở cả 14 ngày từ 17–30/11; riêng 17/11 có 201 sự kiện mở, 18/11 có 84 sự kiện. Đây là số lần mở, không phải số người. Quan sát cho thấy hoạt động diễn ra rải rác và có người trở lại qua hai tuần, phù hợp để thử đo theo tuần; **chưa đủ kết luận** tần suất tự nhiên của từng người hay lịch lớp, vì data không chứa lịch lớp và mở video chưa chắc là đã xem. Xem thêm giới hạn lọc ở `2-metrics-dashboard.md`.

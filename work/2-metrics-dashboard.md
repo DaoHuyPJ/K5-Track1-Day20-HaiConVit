@@ -1,7 +1,8 @@
 # Chặng 2 · Đo và dựng dashboard
 
-> **Code chạy luật:** [analysis/common.py](analysis/common.py) (luật dùng chung) · [c2_forks.py](analysis/c2_forks.py) (lọc + 5 ngã rẽ) · [c2_metrics.py](analysis/c2_metrics.py) (bộ metric, bảng cho dashboard) · [c2_hypotheses.py](analysis/c2_hypotheses.py) · [dashboard.py](analysis/dashboard.py).
-> Chạy lại toàn bộ: `python -I -X utf8 work/analysis/<file>.py data`. Luật viết bằng chữ ở đây; code chỉ chạy luật.
+> **Code chạy luật:** [analysis/common.py](analysis/common.py) (luật dùng chung) · [c2_forks.py](analysis/c2_forks.py) (lọc + 5 ngã rẽ) · [c2_metrics.py](analysis/c2_metrics.py) (bộ metric) · [c2_hypotheses.py](analysis/c2_hypotheses.py) · [dashboard.py](analysis/dashboard.py) (vẽ dashboard).
+> Chạy lại: `python -I -X utf8 work/analysis/<file>.py data`.
+> Luật viết bằng chữ ở đây; code chỉ chạy luật.
 >
 > **Quy ước dùng cho mọi số dưới đây (trừ khi ghi khác):** đã lọc tài khoản theo N1 (phương án chọn); khoảng **07/10–30/11/2026** (N2); "người hoạt động" = **588 người**.
 
@@ -90,7 +91,7 @@ Phiếu: [handcheck/phieu_kiem_tay.md](handcheck/phieu_kiem_tay.md) (10 cặp ch
   - 4 cặp phát liền mạch tới cuối (2, 3, 7, 9): Xem hết.
   - Cặp 4: tua nhiều lần, luật tính phủ 93,3%, người cũng kết luận Xem hết.
 - **Lệch: cặp 8** (`HVEB835D` × `d01-r1-v01`). Người kết luận "Không, khuyết 118,8→231,7". Luật ra Xem hết (phủ 100%). Mở lại dấu vết thì thấy lần mở thứ ba (10/11 23:13) phát lại `0-231,7`, lấp đúng khúc 118,8→231,7. **Luật đúng, người đọc sót**, vì cặp này có 19 dòng dấu vết trải trên hai ngày. Bài học: gộp đoạn bằng tay dễ sót khi có nhiều lần mở, nên đây là việc nên để code làm.
-- **Lượt kiểm thứ hai (Chủ, mẫu khác):** Chủ lấy ngẫu nhiên 10 cặp khác (seed `20261203`, kỳ 17–30/11), cho Codex tính độ phủ từng cặp rồi tự kiểm lại phép tính: **khớp 10/10** (`work/kiem-tay-10-cap.csv`). Lượt này yếu hơn lượt của Huy vì con số do AI tính trước, người chỉ kiểm lại. Nhưng nó có thêm các cặp *không* xem hết với độ phủ 11%, 11% và 54%, mà mẫu của Huy không có.
+- **Lượt kiểm thứ hai (Chủ, mẫu khác):** Chủ lấy ngẫu nhiên 10 cặp khác (seed `20261203`, kỳ 17–30/11), cho Codex tính độ phủ từng cặp rồi tự kiểm lại phép tính: **khớp 10/10** ([kiem-tay-10-cap.csv](kiem-tay-10-cap.csv)). Lượt này yếu hơn lượt của Huy vì con số do AI tính trước, người chỉ kiểm lại. Nhưng nó có thêm các cặp *không* xem hết với độ phủ 11%, 11% và 54%, mà mẫu của Huy không có.
 - **Điều kiểm được nhờ mẫu này:**
   - Phần phát thô của cặp 2, 4, 8 là 129–143%, nhưng phần phủ (sau khi gộp đoạn trùng) là 93–100%. Nếu không gộp đoạn trùng thì tỷ lệ xem hết bị thổi phồng.
   - Mẫu 10 cặp không có cặp nào "có `video_ended` mà không xem hết". Toàn bộ data có 97 cặp như vậy (mục N3).
@@ -140,7 +141,7 @@ Phiếu: [handcheck/phieu_kiem_tay.md](handcheck/phieu_kiem_tay.md) (10 cặp ch
 
 ## Dashboard (Bước 5)
 
-**Ảnh dashboard:** [dashboard/dashboard.png](dashboard/dashboard.png) · **Nguồn:** bảng tổng hợp trong [dashboard/data/](dashboard/data/) (chỉ số theo tuần, ngày, nhóm; không có data gốc hay chữ người học), vẽ bằng [analysis/dashboard.py](analysis/dashboard.py).
+**Ảnh dashboard:** [dashboard/dashboard.png](dashboard/dashboard.png) · **Nguồn:** [dashboard/dashboard.html](dashboard/dashboard.html), chỉ gồm bảng đã tổng hợp theo tuần, ngày, nhóm; không có data gốc hay chữ người học. Vẽ bằng [analysis/dashboard.py](analysis/dashboard.py).
 
 ### A. Tổng quan (6 thẻ)
 
@@ -160,7 +161,7 @@ Phiếu: [handcheck/phieu_kiem_tay.md](handcheck/phieu_kiem_tay.md) (10 cặp ch
 
 ### C. Phân nhóm người dùng (Chặng 4)
 
-Chi tiết ở [4-segments.md](4-segments.md); số liệu ở `dashboard/data/segments.csv`.
+Chi tiết ở [4-segments.md](4-segments.md); số liệu ở bảng "Phần C" trong `dashboard/dashboard.html`.
 - **Biểu đồ trái:** 3 nhóm trên 588 người hoạt động: ghé qua 302 (51,4%), học đều 225 (38,3%), học chủ động 61 (10,4%). So trên 5 chỉ số không dùng để chia nhóm (riêng chỉ số sổ một phần do định nghĩa). Câu hỏi: *ba nhóm dùng ba tính năng khác nhau thế nào?*
 - **Biểu đồ phải** (Chặng 3, Bước 7): phân bố mức chủ động (nhãn A) trên 300 tin ngẫu nhiên. Câu hỏi: *người học dùng trợ giảng ở mức chủ động nào?*
 
